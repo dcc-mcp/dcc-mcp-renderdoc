@@ -123,11 +123,16 @@ through the stable gateway at `http://127.0.0.1:9765/mcp`; set
   event, enumerate resources and their usage, and read pipeline state, shader reflection, shader
   source and disassembly, constant buffer values, and texture and buffer contents.
 
-The capture tool launches only the explicit executable and arguments supplied by the caller. It
-never invokes a shell. Analysis tools are read-only with respect to the `.rdc` input. Deep replay
-tools are read-only as well, run inside an isolated RenderDoc profile, and degrade with an explicit
-"backend unavailable, here is how to enable it" message when `qrenderdoc` is absent; only
-`get_texture_data` and `get_buffer_data` write files, and only to a destination you name.
+The capture tool launches only the explicit executable and arguments supplied by the caller; it
+never invokes a shell. Analysis and replay read the `.rdc` input. Use a separate output path to
+avoid overwriting an input capture. Deep replay runs inside an isolated RenderDoc profile and
+reports how to enable the backend when `qrenderdoc` is absent.
+
+Besides capture files, tools can write caller-specified outputs: `export_thumbnail`,
+`export_timeline`, `convert_capture`, `export_drawcall_resources`, and `export_mesh` export files;
+`get_texture_data` and `get_buffer_data` write when `output_file` is supplied; and `diff_draws`,
+`diff_captures`, `assert_pixels`, and `analyze_overdraw` can write heatmaps via `output_file`.
+Replay and comparison also use temporary files internally.
 
 Pass `trigger_after_secs` to `capture_program` for a Target Control trigger. This requires
 `qrenderdoc` beside `renderdoccmd`. The official RenderDoc runtime supports Windows and Linux;
