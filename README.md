@@ -23,76 +23,70 @@ This block is generated from the catalog entry in
 Re-run the generator after changing the catalog.
 <!-- dcc-mcp-coverage-pointer:end -->
 
-## Agent workflow
-
-AI agents should use the shared gateway through `dcc-mcp-cli`; IDE users may
-continue to use the MCP endpoint. Prefer typed skills and tools over raw scripts.
-
-### Install or update the CLI
-
-`dcc-mcp-cli` is the preferred control path for every shell-capable agent. If
-it is missing, ask the user before installing the latest official release:
-
-```bash
-# Linux/macOS
-curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.sh | sh
-
-# Windows PowerShell
-powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
-```
-
-Keep an official build current through the release manifest:
-
-```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
-```
-
-`update apply` downloads and stages the latest CLI for the next launch. It
-does not update a running `dcc-mcp-server`; update that server in its own
-environment.
-
-```bash
-dcc-mcp-cli dcc-types
-dcc-mcp-cli list
-dcc-mcp-cli search --query "<task>" --dcc-type renderdoc
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --json '{"key":"value"}'
-```
-
-`dcc-types` reports release-catalog support; `list` reports live sessions. If a
-tool belongs to an inactive progressive skill, call `dcc-mcp-cli load-skill <skill-name> --dcc-type renderdoc` before retrying. For post-task improvement,
-attach a stable session id with `--meta-json`, query `dcc-mcp-cli stats --range 24h --session-id <task-id>`, then pass the bounded evidence to the
-`review_skill_improvement` prompt from `dcc-mcp-skills-creator`.
-
-
 RenderDoc capture and replay automation for the DCC Model Context Protocol ecosystem.
 
 The adapter is headless-first: it reuses the official `renderdoccmd` executable for capture and
 conversion. Delayed capture uses RenderDoc's official Target Control API through the sibling
 `qrenderdoc` bundled Python runtime, without foreground focus or synthetic keyboard input.
 
-## Install
+## Install and enable
+
+Use the official DCCMCP CLI as the standard install and enable path. It provisions the
+adapter and registers its session with the shared gateway; `dcc-mcp-cli` remains a
+compatibility alias only for existing scripts.
 
 ```bash
-pip install dcc-mcp-renderdoc
+# Linux/macOS
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+sh ./install-cli.sh
+
+# Windows PowerShell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+.\install-cli.ps1
 ```
 
-See the complete [Install SOP](install.md) for supported versions, JSON doctor/verify, upgrades,
-cache integrity, uninstall, and troubleshooting.
-
-Install RenderDoc separately, then expose its command line tool with either `PATH` or:
+Keep the CLI current through its official release manifest, then install and verify this
+adapter with the catalog-backed plan:
 
 ```bash
+dccmcp update
+dccmcp dcc-types
+dccmcp install --dcc-type renderdoc
+dccmcp install --dcc-type renderdoc --execute --json
+dccmcp list
+dccmcp doctor
+dccmcp wait-ready --dcc-type renderdoc
+```
+
+`update` stages a verified replacement for the next launch; it does not upgrade a running
+gateway or adapter process. `dcc-types` reports release-catalog support, `list` shows live
+sessions, and `doctor` checks the connection and instance readiness. Search for a tool by
+task, then call it through the gateway:
+
+```bash
+dccmcp search --query "<task>" --dcc-type renderdoc
+dccmcp describe <tool-slug>
+dccmcp call <tool-slug> --json '{"key":"value"}'
+```
+
+For a task-scoped improvement record, attach a stable session identifier with
+`--agent-session-id <task-id>` and pass bounded evidence to the
+`review_skill_improvement` prompt from `dcc-mcp-skills-creator`.
+
+Each adapter instance uses an OS-assigned MCP port and registers it for CLI discovery. Connect
+through the stable gateway at `http://127.0.0.1:9765/mcp`; set
+`DCC_MCP_RENDERDOC_PORT` only when a fixed direct endpoint is required.
+
+### Adapter-owned installation
+
+Use the adapter-owned path only for RenderDoc-specific runtime acquisition, an
+operator-managed RenderDoc binary, or direct MCP clients. Install the published wheel and
+follow the [Install SOP](install.md), which covers supported versions, JSON doctor/verify,
+upgrades, cache integrity, uninstall, and troubleshooting.
+
+```bash
+python -m pip install dcc-mcp-renderdoc
 export DCC_MCP_RENDERDOC_CMD=/opt/renderdoc/bin/renderdoccmd
-dcc-mcp-renderdoc
-```
-
-On Windows, set the variable to `renderdoccmd.exe`.
-
-Plan and execute the standard lifecycle before starting the adapter:
-
-```bash
 dcc-mcp-renderdoc install --json
 dcc-mcp-renderdoc install --json --yes
 dcc-mcp-renderdoc status --json
@@ -100,12 +94,9 @@ dcc-mcp-renderdoc doctor --json
 dcc-mcp-renderdoc verify --json
 ```
 
-`doctor` is a compatibility preflight. `install`, `status`, `verify`, `uninstall`, and `upgrade`
-use the receipt-backed Install SOP v1 contract; mutating verbs plan unless `--yes` is supplied.
-
-Each adapter instance uses an OS-assigned MCP port and registers it for CLI discovery. Connect
-through the stable gateway at `http://127.0.0.1:9765/mcp`; set
-`DCC_MCP_RENDERDOC_PORT` only when a fixed direct endpoint is required.
+On Windows, set `DCC_MCP_RENDERDOC_CMD` to `renderdoccmd.exe`. `doctor` is a compatibility
+preflight. `install`, `status`, `verify`, `uninstall`, and `upgrade` use the receipt-backed
+Install SOP v1 contract; mutating verbs plan unless `--yes` is supplied.
 
 ## Agent workflows
 
