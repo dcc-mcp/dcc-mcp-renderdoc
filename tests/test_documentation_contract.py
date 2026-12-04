@@ -17,7 +17,9 @@ def test_readme_uses_official_cli_as_primary_install_path() -> None:
     assert "raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli" in (
         cli_section
     )
-    assert "dccmcp install --dcc-type renderdoc" in cli_section
+    assert "dccmcp install --dcc-type renderdoc --json" in cli_section
+    assert "dcc-types" in cli_section
+    assert "dccmcp doctor" in cli_section
     assert "pip install dcc-mcp-renderdoc" not in cli_section
 
     legacy_section = readme.split("### Adapter-owned installation", 1)[1]

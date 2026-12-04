@@ -31,8 +31,8 @@ conversion. Delayed capture uses RenderDoc's official Target Control API through
 
 ## Install and enable
 
-Use the official DCCMCP CLI as the standard install and enable path. It installs the
-catalog-pinned adapter package and provides the control surface for adapter sessions;
+Use the official DCCMCP CLI as the standard install and enable path. It provides the
+catalog-backed install plan, adapter discovery, invocation, diagnostics, and session control;
 `dcc-mcp-cli` remains a compatibility alias only for existing scripts.
 
 ```bash
@@ -45,25 +45,30 @@ Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scr
 .\install-cli.ps1
 ```
 
-Keep the CLI current through its official release manifest, then install this adapter with
-the catalog-backed plan:
+Keep the CLI current through its official release manifest and confirm that the refreshed
+catalog offers a usable install plan for this adapter:
 
 ```bash
 dccmcp update
 dccmcp dcc-types
-dccmcp install --dcc-type renderdoc
-dccmcp install --dcc-type renderdoc --execute --json
+dccmcp install --dcc-type renderdoc --json
 dccmcp list
 dccmcp doctor
 ```
 
 `update` stages a verified replacement for the next launch; it does not upgrade a running
-gateway or adapter process. `dcc-types` reports release-catalog support, `list` shows live
-sessions, and `doctor` checks the connection and instance readiness. Search for a tool by
-task, then call it through the gateway. RenderDoc is headless-first: start its adapter
-process with the adapter-owned `dcc-mcp-renderdoc` command below when no live
-`renderdoc` session appears in `dccmcp list`, and use `dccmcp wait-ready --dcc-type renderdoc`
-to wait for that registered session before calling tools.
+gateway or adapter process. `dcc-types` reports release-catalog support, and the plan command
+shows whether catalog installation is currently available. If the plan is available, repeat
+it with `--execute` after reviewing it; otherwise continue with the adapter-owned path below.
+`list` shows live sessions and `doctor` checks the connection and instance readiness.
+RenderDoc is headless-first: start its adapter process with the adapter-owned
+`dcc-mcp-renderdoc` command when no live `renderdoc` session appears in `dccmcp list`, and use
+`dccmcp wait-ready --dcc-type renderdoc` to wait for that registered session before calling
+tools.
+
+Use the official CLI for discovery, invocation, diagnostics, and session control even when
+the catalog cannot yet install this adapter. Search for a tool by task, then call it through
+the gateway:
 
 ```bash
 dccmcp search --query "<task>" --dcc-type renderdoc
