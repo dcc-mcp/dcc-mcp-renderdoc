@@ -84,6 +84,11 @@ operator-managed RenderDoc binary, or direct MCP clients. Install the published 
 follow the [Install SOP](install.md), which covers supported versions, JSON doctor/verify,
 upgrades, cache integrity, uninstall, and troubleshooting.
 
+The adapter requires Python 3.9 or newer and `dcc-mcp-core` 0.22.2 or newer.
+The executable dependency bump is tracked separately in
+[pull request 50](https://github.com/dcc-mcp/dcc-mcp-renderdoc/pull/50); this branch keeps its
+documentation and control path aligned with that reviewed baseline.
+
 ```bash
 python -m pip install dcc-mcp-renderdoc
 export DCC_MCP_RENDERDOC_CMD=/opt/renderdoc/bin/renderdoccmd

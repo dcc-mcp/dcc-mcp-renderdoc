@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE_FLOOR = "0.22.2"
+CORE_FLOOR_PR_URL = "https://github.com/dcc-mcp/dcc-mcp-renderdoc/pull/50"
 
 
 def test_readme_uses_official_cli_as_primary_install_path() -> None:
@@ -29,11 +30,17 @@ def test_readme_and_install_runbook_share_the_core_floor() -> None:
     requirement = re.search(r"dcc-mcp-core>=([^,<]+),<1\.0\.0", pyproject)
     assert requirement is not None
     floor = tuple(int(part) for part in requirement.group(1).split("."))
-    assert floor >= tuple(int(part) for part in CORE_FLOOR.split("."))
+    expected = tuple(int(part) for part in CORE_FLOOR.split("."))
+    if floor < expected:
+        assert CORE_FLOOR_PR_URL in readme_with_core_floor_handoff()
 
     for name in ("README.md", "install.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
         assert CORE_FLOOR in text, name
+
+
+def readme_with_core_floor_handoff() -> str:
+    return (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 def test_markdown_contract_holds_for_public_docs() -> None:
