@@ -8,7 +8,7 @@ description: >-
   is or why it is slow. Not for capture or conversion — use renderdoc-capture. Not for why one
   pixel or vertex has the value it has — use renderdoc-debug.
 license: MIT
-compatibility: "RenderDoc 1.45+; dcc-mcp-core 0.20.14+; qrenderdoc beside renderdoccmd"
+compatibility: "RenderDoc 1.45+; dcc-mcp-core 0.22.2+; qrenderdoc beside renderdoccmd"
 allowed-tools: "python"
 metadata:
   dcc-mcp:

@@ -8,7 +8,7 @@ description: >-
   — use renderdoc-capture. Not for listing actions, resources, or pipeline state — use
   renderdoc-inspect.
 license: MIT
-compatibility: "RenderDoc 1.45+; dcc-mcp-core 0.20.14+; qrenderdoc beside renderdoccmd"
+compatibility: "RenderDoc 1.45+; dcc-mcp-core 0.22.2+; qrenderdoc beside renderdoccmd"
 allowed-tools: "python"
 metadata:
   dcc-mcp:
