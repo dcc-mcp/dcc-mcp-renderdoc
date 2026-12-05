@@ -6,7 +6,7 @@ description: >-
   data. Use for structured inspection of a .rdc you already have. Not for launching a capture — use
   renderdoc-capture. Not for chunk-level offline triage without replay — use renderdoc-analysis.
 license: MIT
-compatibility: "RenderDoc 1.45+; dcc-mcp-core 0.20.14+; qrenderdoc beside renderdoccmd"
+compatibility: "RenderDoc 1.45+; dcc-mcp-core 0.22.2+; qrenderdoc beside renderdoccmd"
 allowed-tools: "python"
 metadata:
   dcc-mcp:
