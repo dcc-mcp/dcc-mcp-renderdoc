@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.9.3](https://github.com/dcc-mcp/dcc-mcp-renderdoc/compare/v0.9.2...v0.9.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* require dcc-mcp-core 0.22.2 for the shared registry ([#52](https://github.com/dcc-mcp/dcc-mcp-renderdoc/issues/52)) ([810b937](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/810b937fcac52310b4bc0266de0a2acc56f10415))
+
+
+### Documentation
+
+* clarify adapter session startup ([bf427c2](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/bf427c21eb23fe2898105d4012081aaaa4140d89))
+* clarify RenderDoc file outputs ([6f4daec](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/6f4daec1bba795a4c0dcb629f8fea9deba44c202))
+* gate catalog execution on the reviewed plan ([32bc5f6](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/32bc5f65b4143fdcbd6e64434f4d054891e3ee27))
+* make DCCMCP CLI the primary install path ([0741e11](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/0741e11fb9ed6c3d300538c9cb34b20f823f6c6c))
+* make DCCMCP CLI the primary install path ([29090c9](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/29090c9978b75127f48ac0332fbf3ec90d94bed0))
+* refresh the generated DCC-MCP host matrix pointer ([530bc2a](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/530bc2a2f61909e7b4957e45f57f4c6051771099))
+* refresh the generated DCC-MCP host matrix pointer ([bde151c](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/bde151c82af8c2ec37b2cafa76a8c374aa0a975d))
+* refresh the generated DCC-MCP host matrix pointer ([#48](https://github.com/dcc-mcp/dcc-mcp-renderdoc/issues/48)) ([08d556a](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/08d556ae26b41309e25a7d044a01e4822d0f3791))
+* state the reviewed core floor ([df75dd4](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/df75dd47fd1aef4cc23cbf590c4de792c481b084))
+
 ## [0.9.2](https://github.com/dcc-mcp/dcc-mcp-renderdoc/compare/v0.9.1...v0.9.2) (2026-10-17)
 
 
