@@ -1,11 +1,16 @@
 # Install dcc-mcp-renderdoc
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-renderdoc-icon-dark.svg">
+  <img align="right" src="docs/assets/dcc-buddy-renderdoc-icon.svg" width="32" height="32" alt="">
+</picture>
+
 ## Requirements
 
 - Python 3.9 or newer.
 - `dcc-mcp-core` 0.22.2 or newer in the selected Python environment.
 - RenderDoc 1.20 or newer, with a matching `renderdoccmd` and `qrenderdoc` pair.
-- A loopback connection to the shared DCC-MCP gateway for MCP clients.
+- A loopback connection to the shared DCC Buddy gateway for MCP clients.
 
 Install the published wheel, not a development checkout:
 

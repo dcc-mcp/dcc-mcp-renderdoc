@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "dcc-mcp-renderdoc"
 version = "0.9.3"
-description = "RenderDoc capture and replay automation skills for DCC-MCP"
+description = "DCC Buddy for RenderDoc — Inspect graphics captures and replay events through MCP"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

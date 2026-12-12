@@ -1,0 +1,31 @@
+{
+  "product": "DCC Buddy",
+  "host": "renderdoc",
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "version": "0.2.0-rc.1",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "assets": [
+    {
+      "path": "docs/assets/dcc-mcp-renderdoc.svg",
+      "source": "studio/adapters/renderdoc/lockup-light.svg",
+      "sha256": "91ab1e79fe613dd334c56401a4ca741bb3f94523cbf2c114f2088c65bbe4822d"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-renderdoc-dark.svg",
+      "source": "studio/adapters/renderdoc/lockup-dark.svg",
+      "sha256": "7197e2cf7e60f95464146017d9578b154e94bf8716eb09fbb82bba1bc64b4b7a"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-renderdoc-icon.svg",
+      "source": "studio/adapters/renderdoc/icon-light.svg",
+      "sha256": "e6e3fb1bf3b7aa48192013db31ae9e4afd5000de2431b088d5696c8acb795a1a"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-renderdoc-icon-dark.svg",
+      "source": "studio/adapters/renderdoc/icon-dark.svg",
+      "sha256": "88802c498a3036800d5f71f5008f5fcf46921f58404768a9f331315ca4717222"
+    }
+  ]
+}
