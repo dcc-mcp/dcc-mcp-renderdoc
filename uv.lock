@@ -440,12 +440,12 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "dcc-mcp-server"
-version = "0.20.14"
+version = "0.22.2"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/13/03463ce777d0412374804145adfff79a2fef48f52c4fad587e1004235a32/dcc_mcp_server-0.20.14-py3-none-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:258bf6cdf0169b7ec24d9c23b60ab00252d6d4720076aec5b10fcd2d97f963cc", size = 37994334, upload-time = "2026-08-24T17:36:20.542Z" },
-    { url = "https://files.pythonhosted.org/packages/cd/6b/41438c90f37dd278d5ec855576d18ee6c1a363706efea937c4f57f9ed72b/dcc_mcp_server-0.20.14-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:717b5af94205efa6fd0911c3f152e3b51128b4a40763eef6b12c7c032ce71998", size = 19593592, upload-time = "2026-08-24T17:36:25.058Z" },
-    { url = "https://files.pythonhosted.org/packages/2e/c7/ed9228bbeb4e042569d7534ba71f4c2317d06f4e243c80f463980f4ed7dd/dcc_mcp_server-0.20.14-py3-none-win_amd64.whl", hash = "sha256:dab0886c017a91bc8fd52593d0a9a83d21fe0f7198df7ad4b9cce354c654e73c", size = 19271038, upload-time = "2026-08-24T17:36:28.7Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/fb/ed5af32329b6b6c5269925e15dec8342009d8991eac1072e71da0edf0d61/dcc_mcp_server-0.22.2-py3-none-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl", hash = "sha256:d4bd03e2303a266679fb08fa141854ee59fc0a3745eca5c64379444f0368c116", size = 41790904, upload-time = "2026-11-28T14:32:16.146Z" },
+    { url = "https://files.pythonhosted.org/packages/51/37/0458540ab848f7fc146f1433f124b20c30373b48ddaaccdd82a4c7317e7a/dcc_mcp_server-0.22.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:81a1e5dbd21a63b244d342be9d42b7e3edff9b254e944578f19715c2d2528a67", size = 20976205, upload-time = "2026-11-28T14:32:21.001Z" },
+    { url = "https://files.pythonhosted.org/packages/1c/8e/4a77476c6ee781778510d098aa1168429347ef4a55442a6ddc12e9c9e96c/dcc_mcp_server-0.22.2-py3-none-win_amd64.whl", hash = "sha256:b68c88153da790803b1fd02202643f1c07d4f585b5344876c149898b7f781076", size = 20727598, upload-time = "2026-11-28T14:32:24.264Z" },
 ]
 
 [[package]]
