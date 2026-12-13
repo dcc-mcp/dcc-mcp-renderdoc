@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.0](https://github.com/dcc-mcp/dcc-mcp-renderdoc/compare/v0.9.3...v0.10.0) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for RenderDoc ([d2c65e1](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/d2c65e17bb39f5ce7445beed34133f22a1583571))
+* refresh DCC Buddy branding for RenderDoc ([d327a47](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/d327a47f03c7bbe1474d9e587d4339b012f4c81f))
+
 ## [0.9.3](https://github.com/dcc-mcp/dcc-mcp-renderdoc/compare/v0.9.2...v0.9.3) (2026-12-05)
 
 
