@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/dcc-mcp/dcc-mcp-renderdoc/compare/v0.10.0...v0.10.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* raise DCC-MCP Core baseline to 0.22.2 ([36023f2](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/36023f2e097055df4fcc305bd2b09a1a1167ae27))
+
 ## [0.10.0](https://github.com/dcc-mcp/dcc-mcp-renderdoc/compare/v0.9.3...v0.10.0) (2026-12-12)
 
 
