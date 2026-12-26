@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.2](https://github.com/dcc-mcp/dcc-mcp-renderdoc/compare/v0.10.1...v0.10.2) (2026-12-26)
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([9eb4848](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/9eb4848f022b19bb19a4fd2586cd74254fffb43a))
+* refresh the generated DCC Buddy host matrix pointer ([f8a742b](https://github.com/dcc-mcp/dcc-mcp-renderdoc/commit/f8a742bdfdc0acf65edca2f882fa3178743f98bc))
+
 ## [0.10.1](https://github.com/dcc-mcp/dcc-mcp-renderdoc/compare/v0.10.0...v0.10.1) (2026-12-18)
 
 
